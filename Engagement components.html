@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- This tells the browser this is an HTML5 document - always include this at the top -->
+<html lang="en">
+<!-- The html tag is the root element that contains everything on the page -->
+<!-- lang="en" tells the browser this page is in English -->
+
+<head>
+  <!-- The head section contains information about the page, not visible content -->
+
+  <!-- ------------------------------------------------------------ -->
+  <!-- Load all required libraries from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+  <!-- This loads the p5.js library which provides functions for creating 2D graphics and animations -->
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- This loads the Three.js library which provides functions for creating 3D graphics -->
+  
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- This loads the OrbitControls module for interactive camera controls -->
+  
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- This loads the D3.js library which provides functions for creating data visualizations -->
+  
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <!-- These scripts load Firebase libraries for app initialization and real-time database functionality -->
+  
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+  <!-- This loads Turf.js for geospatial analysis -->
+  <!-- ------------------------------------------------------------ -->
+
+  
+  <meta charset="UTF-8">
+  <!-- This sets the character encoding to UTF-8, which supports special characters and emojis -->
+  
+  <title>Engagement Components - Computational Design Workflows</title>
+  <!-- This is the title that appears in the browser tab and bookmarks -->
+  
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <!-- This loads the Roboto font from Google Fonts for use on our page -->
+  
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet">
+  <!-- This loads Mapbox GL JS CSS for map styling -->
+  
+  <link rel="stylesheet" href="style.css">
+  <!-- This links our CSS file to style the page -->
+</head>
+
+<body>
+  <!-- The body contains all the visible content that users will see on the page -->
+  
+  <header>
+    <!-- The header is typically used for navigation and site branding -->
+    
+    <div class="left">Columbia GSAPP</div>
+    <!-- This div creates a container for the left side of the header -->
+    <!-- class="left" allows us to style this specific div with CSS -->
+    
+    <div class="center">
+      <!-- This div creates a container for the center of the header -->
+      Computational Design Workflows<br>
+      <!-- This is the main text in the center -->
+      <!-- <br> creates a line break, moving the next text to a new line -->
+      <span>Engagement Components Portfolio</span>
+      <!-- span is an inline element that groups text without creating a new line -->
+      <!-- class="center" allows us to style this span differently -->
+    </div>
+    
+    <div class="right">
+      <button class="back-btn" onclick="window.location.href='index.html'">Back to Index</button>
+    </div>
+    <!-- This div creates a container for the right side of the header -->
+    <!-- <a href="#">About</a> creates a clickable link (currently goes nowhere with #) -->
+  </header>
+
+  <main>
+    <!-- The main tag contains the primary content of the page -->
+    
+    <div class="project-meta">2025</div>
+    <!-- This div displays the year/project metadata -->
+    <!-- class="project-meta" allows us to style this with CSS -->
+    
+    <div class="project-title" data-text="Engagement Components">Engagement Components</div>
+    <!-- This div displays the main project title -->
+    <!-- class="project-title" allows us to style this with CSS -->
+    
+    <div class="project-subtitle">Jeremy Ziyue Gu</div>
+    <!-- This div displays the student's name as a subtitle -->
+    <!-- class="project-subtitle" allows us to style this with CSS -->
+    
+    <div class="advisor">Catherine Griffiths</div>
+    <!-- This div displays advisor information -->
+    <!-- <br> creates a line break -->
+    <!-- <strong> makes the text bold for emphasis -->
+    
+    <div class="description">
+      This portfolio showcases interactive engagement components using Firebase real-time database, 
+      creating survey systems that collect and display user responses in real-time. 
+      Each module demonstrates different aspects of interactive design and user engagement.
+    </div>
+
+    <!-- ------------------------------------------------------------ -->
+    <!-- MODULE 1: ENGAGEMENT COMPONENTS -->
+    <!-- ------------------------------------------------------------ -->
+    
+    <div class="module-section">
+      <div class="section-title" data-text="Digital Object 1: Engagement Components">Digital Object 1: Engagement Components</div>
+      <p>This section demonstrates interactive engagement using Firebase real-time database, 
+      creating a survey system that collects and displays user responses in real-time.</p>
+
+      <!-- Survey Section -->
+      <div class="section-title" data-text="Survey: Political Sensitivities in Video Games">Survey: Political Sensitivities in Video Games</div>
+      <p>This questionnaire explores how various political themes in video games are perceived around the world. 
+      Your responses will help us map cultural and regulatory sensitivity boundaries across countries and regions.</p>
+      
+      <form id="survey-form" class="survey-form">
+        <fieldset>
+          <legend>Sensitivity Voting</legend>
+          <div class="radio-group pixel-vote-group">
+            <p style="margin-bottom:16px;">Which of the following political themes would be considered the most sensitive in your country if depicted in a video game?</p>
+            <label class="pixel-radio"><input type="radio" name="mostSensitive" value="1" required><span>1. Depiction of one country "colonizing" or exerting control over another</span></label>
+            <label class="pixel-radio"><input type="radio" name="mostSensitive" value="2"><span>2. Role reversal of historical oppressor vs. oppressed</span></label>
+            <label class="pixel-radio"><input type="radio" name="mostSensitive" value="3"><span>3. Use of real‑world national stereotypes or caricatures</span></label>
+            <label class="pixel-radio"><input type="radio" name="mostSensitive" value="4"><span>4. Graphic violence in a political or imperial context</span></label>
+            <label class="pixel-radio"><input type="radio" name="mostSensitive" value="5"><span>5. Satire or parody of real political figures or events</span></label>
+            <label class="pixel-radio"><input type="radio" name="mostSensitive" value="6"><span>6. References to "empire," "colonialism," "occupation," or similar concepts</span></label>
+            <label class="pixel-radio"><input type="radio" name="mostSensitive" value="7"><span>7. Depiction of current or recent real‑world conflicts</span></label>
+            <label class="pixel-radio"><input type="radio" name="mostSensitive" value="8"><span>8. Presentation of extremist ideologies or symbols</span></label>
+            <label class="pixel-radio"><input type="radio" name="mostSensitive" value="other"><span>Other (please specify below)</span></label>
+          </div>
+          <div id="other-textarea-container" style="display:none;margin-top:8px;">
+            <textarea name="mostSensitiveOther" id="mostSensitiveOther" rows="2" placeholder="Please specify the other sensitive theme..."></textarea>
+          </div>
+        </fieldset>
+        <button type="submit">Submit</button>
+      </form>
+
+      <!-- Status Display -->
+      <div class="section-title" data-text="Connection Status">Connection Status</div>
+      <div id="connection-status" class="status-display"></div>
+    </div>
+
+    <!-- ------------------------------------------------------------ -->
+    
+  </main>
+  <!-- End of main content area -->
+  
+
+  <!-- ------------------------------------------------------------ -->
+
+  <!-- LOAD ALL JAVASCRIPT FILES HERE -->
+  
+  <!-- Page Transition Scripts -->
+  <script src="page-transitions.js"></script>
+  
+  <!-- Engagement Component Scripts -->
+  <script src="firebase-survey.js"></script>
+
+  <!-- Additional Scripts -->
+  <script src="basic-interaction-demo.js"></script>
+
+  <!-- Main Portfolio Scripts -->
+  <script src="main.js"></script>
+
+  <!-- ------------------------------------------------------------ -->
+
+</body>
+<!-- End of body - all visible content goes above this line -->
+</html>
+<!-- End of HTML document -->
